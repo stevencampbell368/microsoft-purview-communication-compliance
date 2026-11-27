@@ -1,141 +1,282 @@
-<h1>Microsoft Purview Communication Compliance – Insider Risk Detection for Exchange Online & Microsoft Teams</h1>
 
- </h2>
+# Microsoft Purview Communication Compliance – Insider Risk Detection
 
-<h2>Description</h2>
-A hands on Microsoft 365 security engineering project that designs, deploys, and validates a Microsoft Purview Communication Compliance policy to detect money laundering and threatening (violence/intimidation) communications across Exchange Online and Microsoft Teams, with least privilege reviewer access and 100% content coverage. Detection was proven end to end with live Teams messages that generated real alerts.</p>
-<br />
+**Microsoft 365 Security Project | Microsoft Purview | Exchange Online | Microsoft Teams**
 
-<p>1. Insert Architecture Diagram Here </p>
+## Project Overview
 
-<h2>Project Overview</h2>
+A practical Microsoft 365 security and compliance project focused on detecting potentially risky communications across Exchange Online and Microsoft Teams.
 
-<h2>Executive Summary</h2>
-This project demonstrates the design, implementation, and validation of a Microsoft Purview Communication Compliance policy that detects high risk insider communications, specifically money laundering and threatening behaviour, across Exchange Online and Microsoft Teams. The solution uses Microsoft’s built in trainable classifiers to identify risky content, applies the policy across all users while excluding the reviewer to avoid conflicts of interest, and enforces 100% review coverage so that no in scope communication is missed. Access for the investigating user is granted through a least privilege role group rather than broad administrative rights. Detection was verified end to end: two seeded Teams messages triggered accurate, classifier labelled alerts in the Purview portal.</p>
+The project uses Microsoft Purview Communication Compliance and built-in trainable classifiers to identify communications associated with money laundering and threatening behaviour. It also demonstrates least-privilege reviewer access, separation of duties and policy-based alert investigation.
 
-The project replaces the assumption that "email and chat are private and unmonitored" with a governed, auditable, policy driven insider risk control that maps directly to enterprise regulatory obligations including financial crime, workplace safety, and conduct monitoring.<br />
+### Objectives
 
+- Configure a Microsoft Purview Communication Compliance policy.
+- Monitor communications across Exchange Online and Microsoft Teams.
+- Detect money laundering and threatening communications using trainable classifiers.
+- Apply least-privilege access for the designated reviewer.
+- Exclude the reviewer from supervised users to maintain separation of duties.
+- Monitor inbound, outbound and internal communications.
+- Configure a 100% review percentage for in-scope content.
+- Validate detection using controlled Microsoft Teams test messages.
 
+## Architecture
 
-<h2>The Problem Statement</h2>
-<p> Modern organisations conduct the majority of their internal and external communication through Exchange Online and Microsoft Teams. Without a communication monitoring control in place, several compliance and security risks can go undetected:</p>
+The following diagram illustrates the communication monitoring workflow, from Exchange Online and Teams through to classifier evaluation and alert investigation.
 
-- **No detection of financial crime language:** Money laundering, collusion or fund obfuscation discussions can occur without automated flagging.<br>
-- **No detection of threatening or harassing communications:** Intimidation, coercion or violent messages can create legal, HR and duty of care risks.<br>
-- **No auditable review workflow:** Even where concerns are raised, there may be no consistent and evidenced process to triage, escalate and resolve them.<br>
-- **Overprivileged investigators:** Granting a reviewer full compliance administrator rights conflicts with the principle of least privilege and increases the attack and insider risk surface.<br>
-- **Reviewer conflict of interest:** If the person reviewing alerts is themselves within the scope of the policy, the monitoring control can be compromised.<br>
-- **Partial coverage:** Sampling only a percentage of content leaves gaps that a determined bad actor could exploit.
+![Communication Compliance Architecture](diagrams/architecture.png)
 
+### Architecture workflow
 
-<h2>The Solution</h2>
-<p> This project implements a customised Communication Compliance policy in Microsoft Purview that:</p>
+1. Exchange Online and Microsoft Teams provide the in-scope communication sources.
+2. Microsoft Purview Communication Compliance evaluates communication content.
+3. Built-in trainable classifiers identify potential money laundering and threatening communications.
+4. Matching communications generate policy alerts for investigation.
+5. The designated reviewer investigates alerts using least-privilege Purview role group access.
 
-- Detects all communication risks matching the Money laundering and Threat trainable classifiers across Exchange Online and Microsoft Teams.<br>
-- Applies to all users in the organisation, with the reviewer, Joni Sherman, explicitly placed in Excluded users to remove the conflict of interest.<br>
-- Assigns Joni Sherman as the policy reviewer, ensuring flagged communications are routed to a defined owner for triage.<br>
-- Grants Joni Sherman investigative access through the Communication Compliance Investigators role group, providing a least privilege scope limited to Communication Compliance functions rather than global compliance administration.<br>
-- Monitors Inbound, Outbound and Internal communication directions for complete directional coverage.<br>
-- Sets the review percentage to 100%, ensuring all content within scope is evaluated, which is a core requirement of the brief.<br>
-- Enables email blast filtering to suppress bulk email noise and keep the reviewer focused on genuine signals.</p>
+## Technologies Used
 
-The result is a repeatable and defensible insider risk detection control that was validated with live data.<br>
+| Technology | Purpose |
+| ------------------------------ | -------------------------------- |
+| Microsoft Purview | Compliance and communication monitoring |
+| Communication Compliance | Policy-based communication review |
+| Exchange Online | Email monitoring |
+| Microsoft Teams | Chat and channel monitoring |
+| Trainable Classifiers | Detection of money laundering and threats |
+| Microsoft Entra ID | Identity and access administration |
+| Purview Role Groups | Role-based access control |
+| GitHub | Source control and documentation |
 
+## Lab Environment
 
-<h2>Architecture & Design</h2>
-</p>
+The project was completed in a Microsoft 365 test environment using test identities and controlled Microsoft Teams messages.
 
-**Architecture Diagram:**
-</p>
+### Policy Configuration
 
-Communication sources (Exchange and Teams, all users) are evaluated against the Money laundering and Threat trainable classifiers. Matches feed the scoped Communication Compliance policy (100% review, email blast filtering), which generates classifier labelled alerts routed to the least privilege reviewer, Joni Sherman.</p>
+| Setting | Configuration |
+| ------------------------------ | -------------------------------- |
+| Policy Name | Exchange and Teams Communication Compliance |
+| Supervised Users | All users |
+| Excluded Users | Designated reviewer |
+| Reviewers | Designated reviewer |
+| Role Group | Communication Compliance Investigators |
+| Locations | Exchange Online and Microsoft Teams |
+| Communication Direction | Inbound, Outbound and Internal |
+| Classifier Condition | Any of these |
+| Trainable Classifiers | Threat, Money laundering |
+| Review Percentage | 100% |
+| Email Blast Filtering | Enabled |
+| Optical Character Recognition (OCR) | Disabled |
 
+## Project Implementation
 
+### 1. Least-Privilege Reviewer Access
 
+The designated reviewer was added to the built-in **Communication Compliance Investigators** role group.
 
+This provides the permissions required to investigate communication compliance alerts and view flagged message content without granting broader Compliance Administrator or Global Administrator permissions.
 
+The reviewer was also excluded from the policy's supervised users while remaining assigned as a reviewer, supporting separation of duties.
 
+### 2. Communication Compliance Policy
 
-<p>1. The first step involved logging into my Ubuntu Virtual Machine using VirtualBox. This provided the necessary environment for setting up GoPhish.</p>
+A custom Communication Compliance policy was created within the Microsoft Purview portal.
 
-<p>2. Next, I downloaded the latest version of Gophish from the official GitHub repository and then confirmed the installation of the Gophish package in my directory using the ls command.</p>
+The policy was configured to:
 
-<p>3. After confirming the package, I installed the unzip utility and unzipped the GoPhish package to access its contents.</p>
+- Apply to all users within the organisation.
+- Exclude the designated reviewer from supervision.
+- Assign the designated reviewer to investigate policy matches.
+- Monitor Exchange Online and Microsoft Teams.
+- Evaluate inbound, outbound and internal communications.
 
-<p>4. Using Nano, I edited the config.json file to set the listening URL, which is crucial for configuring the Gophish server.</p>
+### 3. Trainable Classifier Configuration
 
-<p>5. I changed the permissions to make the file readable, writable, and executable by all users, ensuring it could be properly executed.</p>
+The policy condition was configured using:
 
-<p>6. Ran the Gophish executable file to start the application.</p>
+`Content matches trainable classifiers → Any of these`
 
-<p>7. Moved into the Gophish directory to ensure all commands were executed in the correct location.</p>
+The following built-in classifiers were selected:
 
-<p>8. Finally, I started the Gophish server to begin the setup.</p>
+- **Money laundering**
+- **Threat**
 
+Using the Any of these condition ensures that communications matching either classifier can generate an alert.
 
-<h2>Part 1: Setting Up the Environment</h2>
-<br />
+### 4. Review Settings
 
+The review percentage was configured to **100%**, ensuring all in-scope content is selected for review rather than sampled.
 
-<p>1. The first step involved logging into my Ubuntu Virtual Machine using VirtualBox. This provided the necessary environment for setting up GoPhish.</p>
+Email blast filtering was enabled to reduce bulk email noise, while OCR was left disabled for this lab.
 
-<p>2. Next, I downloaded the latest version of Gophish from the official GitHub repository and then confirmed the installation of the Gophish package in my directory using the ls command.</p>
+## Validation and Results
 
-<p>3. After confirming the package, I installed the unzip utility and unzipped the GoPhish package to access its contents.</p>
+The completed policy was tested using two controlled Microsoft Teams messages to validate classifier detection.
 
-<p>4. Using Nano, I edited the config.json file to set the listening URL, which is crucial for configuring the Gophish server.</p>
+| Test Scenario | Expected Classifier | Result |
+| ------------------------------ | ------------------------------ | ------------------------------ |
+| Money laundering communication | Money laundering | Alert generated |
+| Threatening communication | Threat | Alert generated |
 
-<p>5. I changed the permissions to make the file readable, writable, and executable by all users, ensuring it could be properly executed.</p>
+Both test messages successfully generated alerts within the Microsoft Purview Communication Compliance portal.
 
-<p>6. Ran the Gophish executable file to start the application.</p>
+The alerts displayed the relevant classifier, communication location and associated test user.
 
-<p>7. Moved into the Gophish directory to ensure all commands were executed in the correct location.</p>
+**View the detection results:** `screenshots/17-alerts-detection-results.png`
 
-<p>8. Finally, I started the Gophish server to begin the setup.</p>
+The results demonstrate successful detection of the two controlled test messages, rather than a measured overall classifier detection rate.
 
+## Screenshots and Implementation Evidence
 
+The following screenshots document the policy configuration, role assignment and validation process.
 
-<h2>Part 1: Setting Up the Environment</h2>
-<br />
+### 1. Project Requirements
 
+Initial communication compliance requirements.
 
-<p>1. The first step involved logging into my Ubuntu Virtual Machine using VirtualBox. This provided the necessary environment for setting up GoPhish.</p>
+![Project Requirements](screenshots/01-task-requirements.png)
 
-<p>2. Next, I downloaded the latest version of Gophish from the official GitHub repository and then confirmed the installation of the Gophish package in my directory using the ls command.</p>
+### 2. Microsoft Purview Communication Compliance
 
-<p>3. After confirming the package, I installed the unzip utility and unzipped the GoPhish package to access its contents.</p>
+Communication Compliance overview within the Microsoft Purview portal.
 
-<p>4. Using Nano, I edited the config.json file to set the listening URL, which is crucial for configuring the Gophish server.</p>
+![Purview Overview](screenshots/02-purview-overview.png)
 
-<p>5. I changed the permissions to make the file readable, writable, and executable by all users, ensuring it could be properly executed.</p>
+### 3. Purview Role Groups
 
-<p>6. Ran the Gophish executable file to start the application.</p>
+Available role groups within Microsoft Purview.
 
-<p>7. Moved into the Gophish directory to ensure all commands were executed in the correct location.</p>
+![Role Groups](screenshots/03-role-groups-overview.png)
 
-<p>8. Finally, I started the Gophish server to begin the setup.</p>
+### 4. Communication Compliance Role Groups
 
+Review of Communication Compliance role groups and their permissions.
 
+![Role Group Comparison](screenshots/04-cc-role-groups-least-privilege.png)
 
-<h2>Part 1: Setting Up the Environment</h2>
-<br />
+### 5. Investigator Role Assignment
 
+Designated reviewer added to the Communication Compliance Investigators role group.
 
-<p>1. The first step involved logging into my Ubuntu Virtual Machine using VirtualBox. This provided the necessary environment for setting up GoPhish.</p>
+![Investigator Assignment](screenshots/05-investigator-role-assignment.png)
 
-<p>2. Next, I downloaded the latest version of Gophish from the official GitHub repository and then confirmed the installation of the Gophish package in my directory using the ls command.</p>
+### 6. Policy Name and Description
 
-<p>3. After confirming the package, I installed the unzip utility and unzipped the GoPhish package to access its contents.</p>
+Creation of the Exchange and Teams Communication Compliance policy.
 
-<p>4. Using Nano, I edited the config.json file to set the listening URL, which is crucial for configuring the Gophish server.</p>
+![Policy Details](screenshots/06-policy-name-description.png)
 
-<p>5. I changed the permissions to make the file readable, writable, and executable by all users, ensuring it could be properly executed.</p>
+### 7. Supervised Users
 
-<p>6. Ran the Gophish executable file to start the application.</p>
+Policy scope configured to include all users.
 
-<p>7. Moved into the Gophish directory to ensure all commands were executed in the correct location.</p>
+![Supervised Users](screenshots/07-users-reviewers-all-users.png)
 
-<p>8. Finally, I started the Gophish server to begin the setup.</p>
+### 8. Excluded Users and Reviewers
 
+Reviewer excluded from supervision and assigned to investigate policy matches.
 
+![Excluded Users and Reviewers](screenshots/08-excluded-users-reviewers.png)
 
+### 9. Communication Locations
+
+Exchange Online and Microsoft Teams selected as monitoring locations.
+
+![Communication Locations](screenshots/09-locations-exchange-teams.png)
+
+### 10. Communication Directions
+
+Inbound, outbound and internal communication directions enabled.
+
+![Communication Directions](screenshots/10-communication-directions.png)
+
+### 11. Trainable Classifiers
+
+Money laundering and Threat classifiers selected within the policy conditions.
+
+![Trainable Classifiers](screenshots/11-trainable-classifiers.png)
+
+### 12. Review Percentage
+
+Review percentage configured to 100%, with email blast filtering enabled.
+
+![Review Percentage](screenshots/12-review-percentage-100.png)
+
+### 13. Policy Review Summary
+
+Final configuration reviewed before creating the policy.
+
+![Policy Review Summary](screenshots/13-policy-review-summary.png)
+
+### 14. Policy Created
+
+Confirmation that the Communication Compliance policy was successfully created.
+
+![Policy Created](screenshots/14-policy-created.png)
+
+### 15. Money Laundering Test Message
+
+Controlled Microsoft Teams test message used to validate the Money laundering classifier.
+
+![Money Laundering Test](screenshots/15-teams-money-laundering-test.png)
+
+### 16. Threat Test Message
+
+Controlled Microsoft Teams test message used to validate the Threat classifier.
+
+![Threat Test](screenshots/16-teams-threat-test.png)
+
+### 17. Detection Results
+
+Purview alerts showing both classifier-labelled test detections.
+
+![Detection Results](screenshots/17-alerts-detection-results.png)
+
+## Security Considerations
+
+- Reviewer access is restricted through the Communication Compliance Investigators role group.
+- The reviewer is excluded from the supervised user scope to support separation of duties.
+- Test messages and identities should use synthetic data.
+- Screenshots should be sanitised before publication to remove tenant identifiers, user names, UPNs and email addresses.
+- Communication monitoring requires appropriate access controls, retention policies and governance.
+- A 100% review percentage can increase reviewer workload and should be assessed before production deployment.
+
+## Limitations and Future Improvements
+
+The current implementation focuses on detecting money laundering and threatening communications using Microsoft's built-in trainable classifiers.
+
+It does not currently cover:
+
+- OCR-based detection of text embedded within images.
+- Custom keyword dictionaries for organisation-specific terminology.
+- Integration with Microsoft Sentinel.
+- Automated alert remediation or escalation.
+- Advanced alert reporting and operational metrics.
+- Measurement of classifier detection and false-positive rates.
+
+### Potential Future Improvements
+
+- Introduce custom keyword dictionaries alongside trainable classifiers.
+- Enable OCR to inspect text within images and attachments.
+- Integrate Communication Compliance alerts with Microsoft Sentinel.
+- Develop automated compliance reporting and dashboards.
+- Evaluate alternative reviewer role groups for tighter least-privilege access.
+- Introduce automated alert escalation and investigation workflows.
+
+## Key Learning Outcomes
+
+This project provided practical experience with:
+
+- Microsoft Purview administration.
+- Communication Compliance policy configuration.
+- Exchange Online and Microsoft Teams monitoring.
+- Trainable classifiers and content detection.
+- Microsoft 365 security and compliance controls.
+- Purview role groups and role-based access control.
+- Least privilege and separation of duties.
+- Communication Compliance alert investigation and validation.
+- Documenting security configurations and testing evidence.
+
+**Author:** Steven Campbell
+
+**Focus:** Microsoft 365 Security | Microsoft Purview | Insider Risk Detection | RBAC | Compliance Monitoring
