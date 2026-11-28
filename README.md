@@ -54,7 +54,7 @@ The diagram shows the communication sources, policy evaluation, classifier condi
 
 ## Lab Environment
 
-The project was completed in a Microsoft 365 test environment using test identities and controlled Microsoft Teams messages.
+The project was completed using the **Microsoft Applied Skills hands-on lab**, which provides a dedicated Microsoft 365 sandbox environment for practical exercises. The lab supplied the tenant and test identities used to configure the policy and send controlled Microsoft Teams test messages. The names, accounts and tenant details visible in the screenshots belong to this provided lab environment rather than a production organisation.
 
 The policy was configured as follows:
 
@@ -134,7 +134,7 @@ These tests demonstrate that the two sample messages generated the expected clas
 
 ## Screenshots and Implementation Evidence
 
-The following evidence documents the requirements, role configuration, policy creation and validation process. Screenshots should be sanitised before public release.
+The following evidence documents the requirements, role configuration, policy creation and validation process. The screenshots were captured in the Microsoft Applied Skills sandbox lab and show its provided test tenant and identities.
 
 ### 1. Project Requirements
 
@@ -243,8 +243,8 @@ Purview alerts showing the two classifier-labelled test detections.
 - Reviewer access is restricted through the Communication Compliance Investigators role group.
 - The reviewer is excluded from the supervised user scope to support separation of duties.
 - Test messages should use synthetic data and must not contain real personal or confidential information.
-- Screenshots must be sanitised to remove user names, profile photos, UPNs, email addresses, tenant domains, tenant identifiers and sensitive message content.
-- Do not publish credentials, access tokens, private keys or unredacted tenant exports.
+- The screenshots document a Microsoft Applied Skills sandbox lab and its provided test identities, rather than a production organisation.
+- Do not publish credentials, access tokens, private keys or any personal or confidential information. Confirm that screenshots contain only lab-provided test data before publishing.
 - Communication monitoring should be implemented with appropriate organisational governance, access controls and privacy considerations.
 - A 100% review percentage can increase reviewer workload and should be assessed before any production deployment.
 
