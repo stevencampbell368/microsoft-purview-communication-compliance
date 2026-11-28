@@ -27,7 +27,7 @@ The diagram shows the communication sources, policy evaluation, classifier condi
 
 ![Microsoft Purview Communication Compliance Architecture](Diagrams/architecture.png)
 
-**Editable diagram:** [Open the draw.io source](Diagrams/purview-communication-compliance.drawio).
+**Editable diagram:** [Open the draw.io source](Diagrams/purview-communication-compliance-architecture.drawio).
 
 ### Architecture workflow
 
