@@ -25,7 +25,7 @@ This is a lab implementation of **Communication Compliance**. It is not a config
 
 The diagram shows the communication sources, policy evaluation, classifier conditions, alert generation and reviewer workflow.
 
-![Microsoft Purview Communication Compliance Architecture](Diagrams/architecture.svg)
+![Microsoft Purview Communication Compliance Architecture](Diagrams/architecture.png)
 
 **Editable diagram:** [Open the draw.io source](Diagrams/purview-communication-compliance.drawio).
 
